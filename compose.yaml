@@ -1,0 +1,20 @@
+services:
+  web:
+    image: library/nginx:1.27-alpine
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 3
+
+  proxy:
+    image: library/nginx:1.27-alpine
+    ports:
+      - "12345:80"
+    volumes:
+      - ./proxy-conf/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      web:
+        condition: service_healthy
