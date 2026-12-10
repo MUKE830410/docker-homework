@@ -1,8 +1,9 @@
 services:
   web:
-    image: library/nginx:1.27-alpine
-    volumes:
-      - ./index.html:/usr/share/nginx/html/index.html
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: docker-homework-web
     healthcheck:
       test: ["CMD", "curl", "-f", "http://127.0.0.1"]
       interval: 2s
